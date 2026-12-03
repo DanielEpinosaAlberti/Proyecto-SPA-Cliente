@@ -15,15 +15,7 @@ export function iniciarListado() {
 
   function mostrarGrupos() {
     const raidSeleccionada = filtro.value;
-    const gruposVisibles = [];
-
-    for (let i = 0; i < todosLosGrupos.length; i++) {
-      const grupo = todosLosGrupos[i];
-
-      if (raidSeleccionada === "" || grupo.raid === raidSeleccionada) {
-        gruposVisibles.push(grupo);
-      }
-    }
+    const gruposVisibles = todosLosGrupos.filter((grupo) => raidSeleccionada === "" || grupo.raid === raidSeleccionada);
 
     contenedor.innerHTML = "";
 
