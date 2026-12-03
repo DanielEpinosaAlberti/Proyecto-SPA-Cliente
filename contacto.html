@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raidfinder Classic · Contacto</title>
+  <link rel="icon" href="assets/raidfinder-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="contacto">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Raidfinder Classic, inicio">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="Raidfinder Classic">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
+      <a href="mensajes.html">Mensajes</a>
+    </nav>
+
+    <div class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="index.html">Salir</a>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section aria-labelledby="titulo-contacto">
+      <div class="vista__cabecera">
+        <div>
+          <h1 id="titulo-contacto">Contacto</h1>
+          <p>¿Necesitas ayuda con una raid o quieres proponer una nueva? Escríbenos.</p>
+        </div>
+        <a class="boton boton-neutro" href="mensajes.html">Ver mensajes enviados</a>
+      </div>
+
+      <div class="panel">
+        <form id="form-contacto" class="formulario" novalidate>
+          <div class="campo">
+            <label for="contacto-nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <input
+              id="contacto-nombre"
+              name="nombre"
+              type="text"
+              required
+              minlength="2"
+              maxlength="60"
+              autocomplete="name"
+              aria-describedby="contacto-nombre-error"
+              aria-invalid="false"
+            >
+            <p class="campo__error" id="contacto-nombre-error" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="contacto-email">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <input
+              id="contacto-email"
+              name="email"
+              type="email"
+              required
+              maxlength="120"
+              autocomplete="email"
+              aria-describedby="contacto-email-error"
+              aria-invalid="false"
+            >
+            <p class="campo__error" id="contacto-email-error" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="contacto-telefono">Teléfono (opcional)</label>
+            <input
+              id="contacto-telefono"
+              name="telefono"
+              type="tel"
+              maxlength="16"
+              pattern="^\+?[0-9][0-9\s-]{5,13}[0-9]$"
+              autocomplete="tel"
+              aria-describedby="contacto-telefono-error contacto-telefono-ayuda"
+              aria-invalid="false"
+            >
+            <p class="campo__ayuda" id="contacto-telefono-ayuda">Ejemplo: +34 600 123 456. Solo números, espacios, guiones y un + inicial.</p>
+            <p class="campo__error" id="contacto-telefono-error" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="contacto-motivo">Motivo <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <select
+              id="contacto-motivo"
+              name="motivo"
+              required
+              aria-describedby="contacto-motivo-error"
+              aria-invalid="false"
+            >
+              <option value="">Selecciona un motivo</option>
+              <option value="reservar-plaza">Reservar plaza en una raid</option>
+              <option value="incidencia-grupo">Incidencia con un grupo</option>
+              <option value="proponer-raid">Proponer una raid</option>
+              <option value="problema-cuenta">Problema con mi cuenta</option>
+              <option value="otro">Otro</option>
+            </select>
+            <p class="campo__error" id="contacto-motivo-error" role="alert"></p>
+          </div>
+
+          <div class="campo campo--checkbox">
+            <input
+              id="contacto-preferencia"
+              name="prefiero_llamada"
+              type="checkbox"
+              aria-describedby="contacto-preferencia-ayuda"
+            >
+            <div>
+              <label for="contacto-preferencia">Prefiero que me llaméis</label>
+              <p class="campo__ayuda" id="contacto-preferencia-ayuda">Si marcas esta casilla, el teléfono pasa a ser obligatorio.</p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="contacto-mensaje">Mensaje <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <textarea
+              id="contacto-mensaje"
+              name="mensaje"
+              required
+              minlength="20"
+              maxlength="500"
+              rows="6"
+              aria-describedby="contacto-mensaje-error contacto-mensaje-contador"
+              aria-invalid="false"
+            ></textarea>
+            <p class="campo__contador" id="contacto-mensaje-contador">0 / 500 caracteres</p>
+            <p class="campo__error" id="contacto-mensaje-error" role="alert"></p>
+          </div>
+
+          <div class="formulario__acciones">
+            <button class="boton" type="submit">Enviar mensaje</button>
+            <p class="formulario__estado" id="contacto-estado" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

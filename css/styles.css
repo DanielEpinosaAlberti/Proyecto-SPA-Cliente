@@ -15,6 +15,28 @@ body {
   padding: 0 20px;
 }
 
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filtros p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.filtros select {
+  padding: 8px 10px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+}
+
 .grupos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -138,6 +160,11 @@ body {
 
 .navigation a:hover,
 .account__logout:hover {
+  text-decoration: underline;
+}
+
+.navigation a[aria-current="page"] {
+  color: #dbccad;
   text-decoration: underline;
 }
 

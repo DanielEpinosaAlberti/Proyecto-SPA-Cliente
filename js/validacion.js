@@ -1,86 +1,106 @@
+// Reglas de validación de los formularios.
+// Cada función devuelve un mensaje de error o null si el valor es correcto.
+
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const RE_USUARIO = /^[\p{L}0-9_]+$/u;
+const RE_USUARIO = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+$/;
 const RE_MAYUSCULA = /[A-Z]/;
 const RE_NUMERO = /\d/;
 
 function texto(valor) {
-  return String(valor ?? "");
-}
-
-function esObligatorio(campo) {
-  return campo.required !== false;
-}
-
-export function validarRequerido(valor, mensaje, { checkbox = false } = {}) {
-  const vacio = checkbox ? !valor : texto(valor).trim() === "";
-  return vacio ? mensaje : null;
-}
-
-export function validarLongitud(valor, campo, etiqueta) {
-  if (!campo) return null;
-
-  const contenido = texto(valor);
-  const minimo = Number(campo.minLength);
-  const maximo = Number(campo.maxLength);
-
-  if (minimo > 0 && contenido.length < minimo) {
-    return `${etiqueta} debe tener al menos ${minimo} caracteres.`;
+  if (valor === null || valor === undefined) {
+    return "";
   }
 
-  if (maximo > 0 && contenido.length > maximo) {
-    return `${etiqueta} no puede superar los ${maximo} caracteres.`;
+  return String(valor);
+}
+
+function validarLongitud(valor, campo, etiqueta) {
+  const minimo = campo.minLength;
+  const maximo = campo.maxLength;
+
+  if (minimo > 0 && valor.length < minimo) {
+    return etiqueta + " debe tener al menos " + minimo + " caracteres.";
+  }
+
+  if (maximo > 0 && valor.length > maximo) {
+    return etiqueta + " no puede superar los " + maximo + " caracteres.";
   }
 
   return null;
 }
 
-export function validarNombreUsuario(valor, campo = {}) {
+export function validarNombreUsuario(valor, campo) {
   const contenido = texto(valor).trim();
 
   if (contenido === "") {
-    return esObligatorio(campo)
-      ? "El nombre de usuario es obligatorio."
-      : null;
+    if (campo.required) {
+      return "El nombre de usuario es obligatorio.";
+    }
+
+    return null;
   }
 
-  return (
-    validarLongitud(contenido, campo, "El nombre de usuario") ??
-    (RE_USUARIO.test(contenido)
-      ? null
-      : "El nombre de usuario solo puede contener letras, números y guiones bajos.")
+  const errorLongitud = validarLongitud(
+    contenido,
+    campo,
+    "El nombre de usuario",
   );
+
+  if (errorLongitud !== null) {
+    return errorLongitud;
+  }
+
+  if (!RE_USUARIO.test(contenido)) {
+    return "El nombre de usuario solo puede contener letras, números y guiones bajos.";
+  }
+
+  return null;
 }
 
-export function validarEmail(valor, campo = {}) {
+export function validarEmail(valor, campo) {
   const contenido = texto(valor).trim();
 
   if (contenido === "") {
-    return esObligatorio(campo)
-      ? "El correo electrónico es obligatorio."
-      : null;
+    if (campo.required) {
+      return "El correo electrónico es obligatorio.";
+    }
+
+    return null;
   }
 
-  return (
-    validarLongitud(contenido, campo, "El correo electrónico") ??
-    (RE_EMAIL.test(contenido)
-      ? null
-      : "El correo electrónico no tiene un formato válido.")
+  const errorLongitud = validarLongitud(
+    contenido,
+    campo,
+    "El correo electrónico",
   );
+
+  if (errorLongitud !== null) {
+    return errorLongitud;
+  }
+
+  if (!RE_EMAIL.test(contenido)) {
+    return "El correo electrónico no tiene un formato válido.";
+  }
+
+  return null;
 }
 
-export function validarContrasena(
-  valor,
-  campo = {},
-  { opcional = false } = {},
-) {
+export function validarContrasena(valor, campo, esOpcional) {
   const contenido = texto(valor);
-  const esOpcional = opcional || campo.required === false;
 
-  if (esOpcional && contenido === "") return null;
-  if (contenido === "") return "La contraseña es obligatoria.";
+  if (esOpcional && contenido === "") {
+    return null;
+  }
 
-  const longitud = validarLongitud(contenido, campo, "La contraseña");
-  if (longitud) return longitud;
+  if (contenido === "") {
+    return "La contraseña es obligatoria.";
+  }
+
+  const errorLongitud = validarLongitud(contenido, campo, "La contraseña");
+
+  if (errorLongitud !== null) {
+    return errorLongitud;
+  }
 
   if (!RE_MAYUSCULA.test(contenido)) {
     return "La contraseña debe incluir al menos una letra mayúscula.";
@@ -93,28 +113,33 @@ export function validarContrasena(
   return null;
 }
 
-export function validarRepeticion(
-  valor,
-  contrasena,
-  campo = {},
-  { opcional = false } = {},
-) {
+export function validarRepeticion(valor, contrasena, esOpcional) {
   const contenido = texto(valor);
   const clave = texto(contrasena);
-  const esOpcional = opcional || (campo.required === false && clave === "");
 
-  if (esOpcional && contenido === "") return null;
-  if (contenido === "") return "Debes repetir la contraseña.";
+  if (esOpcional && contenido === "") {
+    return null;
+  }
 
-  return contenido === clave ? null : "Las contraseñas no coinciden.";
+  if (contenido === "") {
+    return "Debes repetir la contraseña.";
+  }
+
+  if (contenido !== clave) {
+    return "Las contraseñas no coinciden.";
+  }
+
+  return null;
 }
 
-export function calcularEdad(fechaISO, referencia = new Date()) {
-  const fecha =
-    fechaISO instanceof Date ? fechaISO : new Date(`${fechaISO}T00:00:00`);
-  if (Number.isNaN(fecha.getTime())) return null;
+export function calcularEdad(fechaISO) {
+  const fecha = new Date(fechaISO + "T00:00:00");
 
-  const hoy = new Date(referencia);
+  if (isNaN(fecha.getTime())) {
+    return null;
+  }
+
+  const hoy = new Date();
   hoy.setHours(0, 0, 0, 0);
 
   let edad = hoy.getFullYear() - fecha.getFullYear();
@@ -124,23 +149,26 @@ export function calcularEdad(fechaISO, referencia = new Date()) {
     diferenciaMes < 0 ||
     (diferenciaMes === 0 && hoy.getDate() < fecha.getDate())
   ) {
-    edad -= 1;
+    edad = edad - 1;
   }
 
   return edad;
 }
 
-export function validarFechaNacimiento(valor, campo = {}) {
+export function validarFechaNacimiento(valor, campo) {
   const contenido = texto(valor);
 
   if (contenido === "") {
-    return esObligatorio(campo)
-      ? "La fecha de nacimiento es obligatoria."
-      : null;
+    if (campo.required) {
+      return "La fecha de nacimiento es obligatoria.";
+    }
+
+    return null;
   }
 
-  const fecha = new Date(`${contenido}T00:00:00`);
-  if (Number.isNaN(fecha.getTime())) {
+  const fecha = new Date(contenido + "T00:00:00");
+
+  if (isNaN(fecha.getTime())) {
     return "La fecha de nacimiento no es válida.";
   }
 
@@ -152,71 +180,97 @@ export function validarFechaNacimiento(valor, campo = {}) {
     return "La fecha de nacimiento no puede ser futura.";
   }
 
-  const edad = calcularEdad(fecha);
-  const edadMinima = Number(campo.dataset?.edadMinima);
+  const edad = calcularEdad(contenido);
+  let edadMinima = 0;
 
-  if (Number.isFinite(edadMinima) && edadMinima > 0 && edad < edadMinima) {
-    return `Debes tener al menos ${edadMinima} años para registrarte.`;
+  if (campo.dataset && campo.dataset.edadMinima) {
+    edadMinima = Number(campo.dataset.edadMinima);
+  }
+
+  if (edadMinima > 0 && edad < edadMinima) {
+    return "Debes tener al menos " + edadMinima + " años para registrarte.";
   }
 
   return null;
 }
 
-export function validarCondiciones(aceptado, campo = {}) {
-  if (!esObligatorio(campo)) return null;
-  return aceptado ? null : "Debes aceptar las condiciones para registrarte.";
+export function validarCondiciones(aceptado, campo) {
+  if (!campo.required) {
+    return null;
+  }
+
+  if (aceptado) {
+    return null;
+  }
+
+  return "Debes aceptar las condiciones para registrarte.";
 }
 
-export function validarNombreContacto(valor, campo = {}) {
+export function validarNombreContacto(valor, campo) {
   const contenido = texto(valor).trim();
 
   if (contenido === "") {
-    return esObligatorio(campo) ? "El nombre es obligatorio." : null;
+    if (campo.required) {
+      return "El nombre es obligatorio.";
+    }
+
+    return null;
   }
 
   return validarLongitud(contenido, campo, "El nombre");
 }
 
-export function validarTelefono(valor, campo = {}, { obligatorio = false } = {}) {
+export function validarTelefono(valor, campo, esObligatorio) {
   const contenido = texto(valor).trim();
 
   if (contenido === "") {
-    return obligatorio
-      ? "El teléfono es obligatorio si prefieres que te llamemos."
-      : null;
+    if (esObligatorio) {
+      return "El teléfono es obligatorio si prefieres que te llamemos.";
+    }
+
+    return null;
   }
 
-  const longitud = validarLongitud(contenido, campo, "El teléfono");
-  if (longitud) return longitud;
+  const errorLongitud = validarLongitud(contenido, campo, "El teléfono");
+
+  if (errorLongitud !== null) {
+    return errorLongitud;
+  }
 
   if (campo.pattern) {
     try {
       const patron = new RegExp(campo.pattern);
+
       if (!patron.test(contenido)) {
         return "El teléfono no tiene un formato válido.";
       }
-    } catch {
-      
+    } catch (error) {
+      console.error("El patrón del teléfono no es válido.", error);
     }
   }
 
   return null;
 }
 
-export function validarMotivo(valor, campo = {}) {
+export function validarMotivo(valor, campo) {
   if (texto(valor).trim() === "") {
-    return esObligatorio(campo)
-      ? "Selecciona un motivo de contacto."
-      : null;
+    if (campo.required) {
+      return "Selecciona un motivo de contacto.";
+    }
   }
+
   return null;
 }
 
-export function validarMensaje(valor, campo = {}) {
+export function validarMensaje(valor, campo) {
   const contenido = texto(valor);
 
   if (contenido.trim() === "") {
-    return esObligatorio(campo) ? "El mensaje es obligatorio." : null;
+    if (campo.required) {
+      return "El mensaje es obligatorio.";
+    }
+
+    return null;
   }
 
   return validarLongitud(contenido, campo, "El mensaje");

@@ -8,7 +8,7 @@ export default [
   },
   js.configs.recommended,
   {
-    // Código de la SPA: módulos ES que se ejecutan en el navegador.
+    // Código de la aplicación: módulos ES que se ejecutan en el navegador.
     files: ["js/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",

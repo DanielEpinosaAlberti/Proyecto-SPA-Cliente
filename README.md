@@ -29,6 +29,7 @@ Propuesta de trabajo priorizada a partir de los mockups. Cada tarea debe poder i
 
 ### Qué está hecho
 
+- **Aplicación multipágina**: cada pantalla vive en su propio HTML (`index.html`, `detalle.html`, `usuarios.html`, `contacto.html` y `mensajes.html`). Todas cargan `js/main.js`, que crea los datos iniciales y arranca la pantalla indicada con `<body data-pagina="...">`. No hay router por hash ni secciones ocultas: la navegación son enlaces normales y el detalle se abre con `detalle.html?id=grupo-001`.
 - **Capa de datos centralizada** en `js/almacen.js`: `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar` y `borrar`. Todo se serializa en `localStorage` y el resto de la aplicación pasa por este módulo.
 - **Datos iniciales**: los grupos y las solicitudes de `js/datos.js` se siembran una vez en `localStorage` si las colecciones están vacías. El listado y el detalle ya leen a través de `almacen`.
 - **Formulario de registro / vista «Usuarios»**: creación, edición y borrado con confirmación. El mismo formulario se rellena al editar y se vacía al guardar. La contraseña nunca se almacena.
@@ -52,7 +53,7 @@ Propuesta de trabajo priorizada a partir de los mockups. Cada tarea debe poder i
 - Diseñar un gestor de validación común que leyera las restricciones del HTML sin duplicarlas y que, a la vez, permitiera reglas cruzadas como «teléfono obligatorio si prefieres que te llamen».
 - Mantener la coherencia de la edición de usuarios: la contraseña no se guarda, así que al editar queda en blanco y es opcional; el resto de campos sí se rellena con los datos guardados.
 - La accesibilidad: asociar cada error con su campo, enfocar el primer campo inválido al enviar y no ensuciar la vista con mensajes cuando el campo todavía no se ha tocado.
-- La persistencia y la sincronización de las vistas sin recargar la página.
+- Compartir la misma capa de datos y el mismo gestor de formularios entre páginas distintas sin duplicar lógica.
 
 ### Mapa de validación
 
@@ -80,7 +81,32 @@ Propuesta de trabajo priorizada a partir de los mockups. Cada tarea debe poder i
 
 ### Cómo probarlo
 
-Al usar módulos ES, conviene abrir el proyecto con un servidor local (por ejemplo, `python3 -m http.server 8000`) en lugar de con `file://`. Las vistas están enlazadas por hash: `#listado`, `#usuarios`, `#contacto` y `#mensajes`.
+Al usar módulos ES, conviene abrir el proyecto con un servidor local (por ejemplo, `python3 -m http.server 8000`) en lugar de con `file://`. Cada pantalla tiene su propia URL:
+
+| Pantalla | Archivo | Script de la página |
+|---|---|---|
+| Inicio / listado | `index.html` | `data-pagina="listado"` → `js/paginas/listado.js` |
+| Detalle de un grupo | `detalle.html?id=grupo-001` | `data-pagina="detalle"` → `js/paginas/detalle.js` |
+| Usuarios | `usuarios.html` | `data-pagina="usuarios"` → `js/paginas/usuarios.js` |
+| Contacto | `contacto.html` | `data-pagina="contacto"` → `js/paginas/contacto.js` |
+| Mensajes enviados | `mensajes.html` | `data-pagina="mensajes"` → `js/paginas/mensajes.js` |
+
+`js/main.js` es el único archivo que se carga desde el HTML. Según el valor de `data-pagina`, llama a la función `iniciar...()` de la pantalla correspondiente.
+
+```text
+js/
+├── main.js          punto de entrada común
+├── almacen.js       lectura y escritura en localStorage
+├── datos.js         datos de ejemplo
+├── validacion.js    reglas de validación
+├── formulario.js    gestión de errores de los formularios
+└── paginas/
+    ├── listado.js
+    ├── detalle.js
+    ├── usuarios.js
+    ├── contacto.js
+    └── mensajes.js
+```
 
 ## Mapa de pantallas
 

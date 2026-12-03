@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raidfinder Classic · Mensajes enviados</title>
+  <link rel="icon" href="assets/raidfinder-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="mensajes">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Raidfinder Classic, inicio">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="Raidfinder Classic">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="mensajes.html" aria-current="page">Mensajes</a>
+    </nav>
+
+    <div class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="index.html">Salir</a>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section aria-labelledby="titulo-mensajes">
+      <div class="vista__cabecera">
+        <div>
+          <h1 id="titulo-mensajes">Mensajes enviados</h1>
+          <p>Consulta los mensajes que has enviado desde el formulario de contacto.</p>
+        </div>
+        <a class="boton boton-neutro" href="contacto.html">Enviar otro mensaje</a>
+      </div>
+
+      <div id="mensajes-lista" class="mensajes" aria-live="polite"></div>
+      <p id="mensajes-vacio" class="mensaje-vacio">Todavía no has enviado ningún mensaje.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
