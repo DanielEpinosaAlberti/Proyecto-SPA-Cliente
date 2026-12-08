@@ -17,26 +17,52 @@
     <nav class="navigation" aria-label="Navegación principal">
     </nav>
 
-    <div class="account">
-      <span class="account__name">Kaelthas_EU · Undead Mage</span>
-      <a class="account__logout" href="index.html">Salir</a>
-    </div>
+    <div class="account"></div>
   </header>
 
   <main class="contenido">
     <section class="listado" aria-labelledby="titulo-listado">
       <div class="filtros">
-        <label for="filtro-raid">Filtrar por raid:</label>
+        <label for="buscador">Buscar:</label>
+        <input type="search" id="buscador" name="buscador" placeholder="Raid, nombre o líder">
+
+        <label for="filtro-raid">Raid:</label>
         <select id="filtro-raid">
           <option value="">Todas las raids</option>
         </select>
+
+        <label for="filtro-idioma">Idioma:</label>
+        <select id="filtro-idioma">
+          <option value="">Todos los idiomas</option>
+        </select>
+
+        <label for="filtro-desde">Desde:</label>
+        <input type="date" id="filtro-desde">
+
+        <label for="filtro-hasta">Hasta:</label>
+        <input type="date" id="filtro-hasta">
+
+        <label for="orden">Ordenar por:</label>
+        <select id="orden">
+          <option value="fecha-asc">Fecha (más próximas)</option>
+          <option value="fecha-desc">Fecha (más lejanas)</option>
+          <option value="raid-asc">Raid (A-Z)</option>
+          <option value="capacidad-desc">Aforo (mayor a menor)</option>
+        </select>
+
         <p>Raids totales: <span id="raids-totales">0</span></p>
         <p>Raids filtradas: <span id="raids-filtradas">0</span></p>
       </div>
 
       <h1 id="titulo-listado">Grupos disponibles</h1>
       <p>Explora las próximas raids y consulta sus detalles.</p>
-      <div id="grupos" class="grupos" aria-live="polite"></div>
+      <p id="grupos-estado" class="mensaje-vacio" role="status" aria-live="polite"></p>
+      <div id="grupos" class="grupos"></div>
+
+      <details class="panel">
+        <summary>Ayuda</summary>
+        <pre id="ayuda-texto"></pre>
+      </details>
     </section>
 
   </main>

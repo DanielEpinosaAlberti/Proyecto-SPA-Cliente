@@ -1,4 +1,5 @@
 import * as almacen from "../almacen.js";
+import * as sesion from "../sesion.js";
 import { crearGestorFormulario } from "../formulario.js";
 import {
   calcularEdad,
@@ -17,11 +18,13 @@ const AYUDA_EDICION =
   "Deja la contraseña en blanco para no cambiarla. No se guarda en el navegador.";
 
 // Pantalla de usuarios: formulario para crear y editar, y tabla con los registrados.
-export function iniciarUsuarios() {
+export async function iniciarUsuarios() {
   const form = document.querySelector("#form-registro");
   const tabla = document.querySelector("#usuarios-tabla");
   const tablaElemento = document.querySelector("#tabla-usuarios");
   const vacio = document.querySelector("#usuarios-vacio");
+  const estadoLista = document.querySelector("#usuarios-estado");
+  const avisoSesion = document.querySelector("#usuarios-aviso-sesion");
   const tituloFormulario = document.querySelector("#titulo-formulario-usuario");
   const ayudaContrasena = document.querySelector("#registro-contrasena-ayuda");
   const obligatorioContrasena = document.querySelector(
@@ -35,6 +38,8 @@ export function iniciarUsuarios() {
   const estado = document.querySelector("#registro-estado");
 
   const campos = form.elements;
+  const bloqueContrasena = campos.contrasena.closest(".campo");
+  const bloqueRepetir = campos.repetir.closest(".campo");
   campos.nacimiento.max = fechaHoyLocalISO();
 
   let idEditando = null;
@@ -76,10 +81,11 @@ export function iniciarUsuarios() {
 
   tabla.addEventListener("click", alPulsarEnTabla);
   botonCancelar.addEventListener("click", alCancelarEdicion);
+  document.addEventListener("sesion:cambio", renderizar);
 
-  renderizar();
+  await renderizar();
 
-  function alPulsarEnTabla(evento) {
+  async function alPulsarEnTabla(evento) {
     const boton = evento.target.closest("button[data-accion]");
 
     if (!boton) {
@@ -87,14 +93,20 @@ export function iniciarUsuarios() {
     }
 
     const accion = boton.dataset.accion;
-    const id = boton.dataset.id;
+    const id = Number(boton.dataset.id);
 
     if (accion === "editar") {
-      cargarParaEditar(id);
+      await cargarParaEditar(id);
     }
 
     if (accion === "borrar") {
-      borrarUsuario(id);
+      boton.disabled = true;
+
+      try {
+        await borrarUsuario(id);
+      } finally {
+        boton.disabled = false;
+      }
     }
   }
 
@@ -109,33 +121,61 @@ export function iniciarUsuarios() {
     }
   }
 
-  function guardarUsuario() {
+  async function guardarUsuario() {
+    if (idEditando !== null && !sesion.esSesionDe(idEditando)) {
+      estado.textContent = "Solo puedes editar tu propia cuenta.";
+      estado.classList.add("formulario__estado--error");
+      return;
+    }
+
     const datos = {
       usuario: campos.usuario.value.trim(),
       email: campos.email.value.trim(),
       nacimiento: campos.nacimiento.value,
       condiciones: campos.condiciones.checked,
     };
-
     let mensaje;
 
-    if (idEditando !== null) {
-      const actualizado = almacen.actualizar(COLECCION, idEditando, datos);
+    botonGuardar.disabled = true;
+    estado.textContent = "Guardando…";
+    estado.classList.remove("formulario__estado--error");
 
-      if (actualizado === null) {
-        estado.textContent = "No se encontró el usuario que intentabas editar.";
-        return;
+    try {
+      if (idEditando !== null) {
+        const actualizado = await almacen.actualizar(
+          COLECCION,
+          idEditando,
+          datos,
+        );
+
+        if (actualizado === null) {
+          estado.textContent =
+            "No se encontró el usuario que intentabas editar.";
+          estado.classList.add("formulario__estado--error");
+          return;
+        }
+
+        if (sesion.esSesionDe(idEditando)) {
+          sesion.actualizarNombre(actualizado.usuario);
+        }
+
+        mensaje = "Usuario actualizado correctamente.";
+      } else {
+        await almacen.crear(COLECCION, datos);
+        mensaje = "Usuario creado correctamente.";
       }
 
-      mensaje = "Usuario actualizado correctamente.";
-    } else {
-      almacen.crear(COLECCION, datos);
-      mensaje = "Usuario creado correctamente.";
+      resetearFormulario();
+      estado.textContent = mensaje;
+      await renderizar();
+    } catch (error) {
+      console.error(error);
+      estado.textContent =
+        "No se pudo guardar el usuario. Comprueba que la API está arrancada.";
+      estado.classList.add("formulario__estado--error");
+    } finally {
+      botonGuardar.disabled = false;
     }
-
-    resetearFormulario();
-    estado.textContent = mensaje;
-    renderizar();
   }
 
   function resetearFormulario() {
@@ -145,117 +185,192 @@ export function iniciarUsuarios() {
     campos.repetir.required = true;
     obligatorioContrasena.hidden = false;
     obligatorioRepetir.hidden = false;
+    bloqueContrasena.hidden = false;
+    bloqueRepetir.hidden = false;
     ayudaContrasena.textContent = AYUDA_CONTRASENA;
     tituloFormulario.textContent = "Nuevo usuario";
     botonGuardar.textContent = "Crear usuario";
     botonCancelar.hidden = true;
+    estado.classList.remove("formulario__estado--error");
     gestor.reiniciar();
   }
 
-  function cargarParaEditar(id) {
-    const usuario = almacen.obtenerPorId(COLECCION, id);
-
-    if (usuario === null) {
+  async function cargarParaEditar(id) {
+    if (!sesion.esSesionDe(id)) {
+      estado.textContent = "Solo puedes editar tu propia cuenta.";
+      estado.classList.add("formulario__estado--error");
       return;
     }
 
-    idEditando = id;
-    gestor.reiniciar();
+    estado.textContent = "Cargando usuario…";
+    estado.classList.remove("formulario__estado--error");
 
-    campos.usuario.value = usuario.usuario || "";
-    campos.email.value = usuario.email || "";
-    campos.nacimiento.value = usuario.nacimiento || "";
-    campos.condiciones.checked = usuario.condiciones === true;
-    campos.contrasena.value = "";
-    campos.repetir.value = "";
-    campos.contrasena.required = false;
-    campos.repetir.required = false;
-    obligatorioContrasena.hidden = true;
-    obligatorioRepetir.hidden = true;
+    try {
+      const usuario = await almacen.obtenerPorId(COLECCION, id);
 
-    ayudaContrasena.textContent = AYUDA_EDICION;
-    tituloFormulario.textContent = "Editar usuario: " + usuario.usuario;
-    botonGuardar.textContent = "Guardar cambios";
-    botonCancelar.hidden = false;
-    estado.textContent = "";
-
-    form.scrollIntoView();
-    campos.usuario.focus();
-  }
-
-  function borrarUsuario(id) {
-    const usuario = almacen.obtenerPorId(COLECCION, id);
-
-    if (usuario === null) {
-      return;
-    }
-
-    const confirmado = window.confirm(
-      "¿Quieres borrar al usuario «" +
-        usuario.usuario +
-        "»? Esta acción no se puede deshacer.",
-    );
-
-    if (!confirmado) {
-      return;
-    }
-
-    almacen.borrar(COLECCION, id);
-
-    if (idEditando === id) {
-      resetearFormulario();
-    }
-
-    estado.textContent = "Usuario borrado correctamente.";
-    renderizar();
-  }
-
-  function renderizar() {
-    const usuarios = almacen.obtenerTodos(COLECCION);
-
-    usuarios.sort(function (a, b) {
-      const nombreA = a.usuario || "";
-      const nombreB = b.usuario || "";
-      return nombreA.localeCompare(nombreB, "es");
-    });
-
-    tabla.innerHTML = "";
-
-    const hayUsuarios = usuarios.length > 0;
-    vacio.hidden = hayUsuarios;
-    tablaElemento.hidden = !hayUsuarios;
-
-    for (let i = 0; i < usuarios.length; i++) {
-      const usuario = usuarios[i];
-      const fila = document.createElement("tr");
-
-      const valores = [
-        usuario.usuario || "",
-        usuario.email || "",
-        formatearFechaNacimiento(usuario.nacimiento),
-        formatearEdad(usuario.nacimiento),
-      ];
-
-      for (let j = 0; j < valores.length; j++) {
-        const celda = document.createElement("td");
-        celda.textContent = valores[j];
-        fila.appendChild(celda);
+      if (usuario === null) {
+        estado.textContent = "No se encontró el usuario.";
+        estado.classList.add("formulario__estado--error");
+        return;
       }
 
-      const celdaAcciones = document.createElement("td");
-      const acciones = document.createElement("div");
-      acciones.className = "acciones";
+      idEditando = id;
+      gestor.reiniciar();
 
-      acciones.appendChild(
-        crearBoton("Editar", "editar", usuario.id, "boton-neutro"),
-      );
-      acciones.appendChild(
-        crearBoton("Borrar", "borrar", usuario.id, "boton-peligro"),
+      campos.usuario.value = usuario.usuario || "";
+      campos.email.value = usuario.email || "";
+      campos.nacimiento.value = usuario.nacimiento || "";
+      campos.condiciones.checked = usuario.condiciones === true;
+      campos.contrasena.value = "";
+      campos.repetir.value = "";
+      campos.contrasena.required = false;
+      campos.repetir.required = false;
+      obligatorioContrasena.hidden = true;
+      obligatorioRepetir.hidden = true;
+      bloqueContrasena.hidden = true;
+      bloqueRepetir.hidden = true;
+
+      ayudaContrasena.textContent = AYUDA_EDICION;
+      tituloFormulario.textContent = "Editar usuario: " + usuario.usuario;
+      botonGuardar.textContent = "Guardar cambios";
+      botonCancelar.hidden = false;
+      estado.textContent = "";
+
+      form.scrollIntoView();
+      campos.usuario.focus();
+    } catch (error) {
+      console.error(error);
+      estado.textContent =
+        "No se pudo cargar el usuario. Comprueba que la API está arrancada.";
+      estado.classList.add("formulario__estado--error");
+    }
+  }
+
+  async function borrarUsuario(id) {
+    if (!sesion.esSesionDe(id)) {
+      estado.textContent = "Solo puedes borrar tu propia cuenta.";
+      estado.classList.add("formulario__estado--error");
+      return;
+    }
+
+    try {
+      const usuario = await almacen.obtenerPorId(COLECCION, id);
+
+      if (usuario === null) {
+        estado.textContent = "No se encontró el usuario.";
+        estado.classList.add("formulario__estado--error");
+        return;
+      }
+
+      const confirmado = window.confirm(
+        "¿Quieres borrar al usuario «" +
+          usuario.usuario +
+          "»? Esta acción no se puede deshacer.",
       );
 
-      celdaAcciones.appendChild(acciones);
-      fila.appendChild(celdaAcciones);
-      tabla.appendChild(fila);
+      if (!confirmado) {
+        return;
+      }
+
+      estado.textContent = "Borrando usuario…";
+      estado.classList.remove("formulario__estado--error");
+      const borrado = await almacen.borrar(COLECCION, id);
+
+      if (!borrado) {
+        estado.textContent = "No se pudo borrar el usuario.";
+        estado.classList.add("formulario__estado--error");
+        return;
+      }
+
+      if (idEditando === id) {
+        resetearFormulario();
+      }
+
+      estado.textContent = "Usuario borrado correctamente.";
+      estado.classList.remove("formulario__estado--error");
+      sesion.cerrarSesion();
+    } catch (error) {
+      console.error(error);
+      estado.textContent =
+        "No se pudo borrar el usuario. Comprueba que la API está arrancada.";
+      estado.classList.add("formulario__estado--error");
+    }
+  }
+
+  async function renderizar() {
+    if (sesion.leerSesion() === null) {
+      avisoSesion.textContent =
+        "Inicia sesión para editar o borrar tu cuenta.";
+    } else {
+      avisoSesion.textContent =
+        "Solo puedes editar o borrar tu propia cuenta.";
+    }
+
+    estadoLista.textContent = "Cargando usuarios…";
+    estadoLista.classList.remove("mensaje-error");
+
+    try {
+      const usuarios = await almacen.obtenerTodos(COLECCION);
+
+      usuarios.sort(function (a, b) {
+        const nombreA = a.usuario || "";
+        const nombreB = b.usuario || "";
+        return nombreA.localeCompare(nombreB, "es");
+      });
+
+      tabla.innerHTML = "";
+
+      const hayUsuarios = usuarios.length > 0;
+      vacio.hidden = hayUsuarios;
+      tablaElemento.hidden = !hayUsuarios;
+      estadoLista.textContent = "";
+
+      for (let i = 0; i < usuarios.length; i++) {
+        const usuario = usuarios[i];
+        const fila = document.createElement("tr");
+
+        const valores = [
+          usuario.usuario || "",
+          usuario.email || "",
+          formatearFechaNacimiento(usuario.nacimiento),
+          formatearEdad(usuario.nacimiento),
+        ];
+
+        for (let j = 0; j < valores.length; j++) {
+          const celda = document.createElement("td");
+          celda.textContent = valores[j];
+          fila.appendChild(celda);
+        }
+
+        const celdaAcciones = document.createElement("td");
+
+        if (sesion.esSesionDe(usuario.id)) {
+          const acciones = document.createElement("div");
+          acciones.className = "acciones";
+
+          acciones.appendChild(
+            crearBoton("Editar", "editar", usuario.id, "boton-neutro"),
+          );
+          acciones.appendChild(
+            crearBoton("Borrar", "borrar", usuario.id, "boton-peligro"),
+          );
+
+          celdaAcciones.appendChild(acciones);
+        } else {
+          celdaAcciones.textContent = "—";
+        }
+
+        fila.appendChild(celdaAcciones);
+        tabla.appendChild(fila);
+      }
+    } catch (error) {
+      console.error(error);
+      tabla.innerHTML = "";
+      tablaElemento.hidden = true;
+      vacio.hidden = true;
+      estadoLista.textContent =
+        "No se pudieron cargar los usuarios. Comprueba que la API está arrancada.";
+      estadoLista.classList.add("mensaje-error");
     }
   }
 }

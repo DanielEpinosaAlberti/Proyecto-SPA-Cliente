@@ -1,6 +1,10 @@
 import * as almacen from "../almacen.js";
 import { crearGestorFormulario } from "../formulario.js";
 import {
+  guardarUltimoContacto,
+  leerUltimoContacto,
+} from "../preferencias.js";
+import {
   validarEmail,
   validarMensaje,
   validarMotivo,
@@ -9,16 +13,13 @@ import {
 } from "../validacion.js";
 
 const COLECCION_MENSAJES = "mensajes";
-const COLECCION_PREFERENCIAS = "preferencias";
-const ID_ULTIMO_CONTACTO = "ultimo-contacto";
-const DIAS_RECUERDO = 180;
-const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
-// Pantalla de contacto: valida el formulario y guarda el mensaje en localStorage.
+// Pantalla de contacto: valida el formulario y guarda el mensaje en la API.
 export function iniciarContacto() {
   const form = document.querySelector("#form-contacto");
   const estado = document.querySelector("#contacto-estado");
   const contador = document.querySelector("#contacto-mensaje-contador");
+  const botonEnviar = form.querySelector("button[type='submit']");
 
   const campos = form.elements;
   const telefono = campos.telefono;
@@ -79,50 +80,6 @@ export function iniciarContacto() {
     );
   }
 
-  function leerUltimoContacto() {
-    const preferencia = almacen.obtenerPorId(
-      COLECCION_PREFERENCIAS,
-      ID_ULTIMO_CONTACTO,
-    );
-
-    if (preferencia === null) {
-      return null;
-    }
-
-    const caducidad = new Date(preferencia.expira);
-
-    if (
-      !preferencia.expira ||
-      isNaN(caducidad.getTime()) ||
-      caducidad.getTime() <= Date.now()
-    ) {
-      almacen.borrar(COLECCION_PREFERENCIAS, ID_ULTIMO_CONTACTO);
-      return null;
-    }
-
-    return preferencia;
-  }
-
-  function guardarUltimoContacto(nombre, email) {
-    const datos = {
-      id: ID_ULTIMO_CONTACTO,
-      nombre: nombre,
-      email: email,
-      expira: new Date(Date.now() + DIAS_RECUERDO * MS_POR_DIA).toISOString(),
-    };
-
-    const existente = almacen.obtenerPorId(
-      COLECCION_PREFERENCIAS,
-      ID_ULTIMO_CONTACTO,
-    );
-
-    if (existente === null) {
-      almacen.crear(COLECCION_PREFERENCIAS, datos);
-    } else {
-      almacen.actualizar(COLECCION_PREFERENCIAS, ID_ULTIMO_CONTACTO, datos);
-    }
-  }
-
   function recordarUltimoContacto() {
     const preferencia = leerUltimoContacto();
 
@@ -134,7 +91,7 @@ export function iniciarContacto() {
     campos.email.value = preferencia.email || "";
   }
 
-  function guardarMensaje() {
+  async function guardarMensaje() {
     let motivoTexto = campos.motivo.value;
     const opcionSeleccionada = campos.motivo.selectedOptions[0];
 
@@ -153,13 +110,26 @@ export function iniciarContacto() {
       fecha: new Date().toISOString(),
     };
 
-    almacen.crear(COLECCION_MENSAJES, datos);
-    guardarUltimoContacto(datos.nombre, datos.email);
+    botonEnviar.disabled = true;
+    estado.textContent = "Enviando mensaje…";
+    estado.classList.remove("formulario__estado--error");
 
-    form.reset();
-    gestor.reiniciar();
-    actualizarContador();
-    estado.textContent =
-      "Mensaje enviado. Puedes consultarlo en la página «Mensajes».";
+    try {
+      await almacen.crear(COLECCION_MENSAJES, datos);
+      guardarUltimoContacto(datos.nombre, datos.email);
+
+      form.reset();
+      gestor.reiniciar();
+      actualizarContador();
+      estado.textContent =
+        "Mensaje enviado. Puedes consultarlo en la página «Mensajes».";
+    } catch (error) {
+      console.error(error);
+      estado.textContent =
+        "No se pudo enviar el mensaje. Comprueba que la API está arrancada.";
+      estado.classList.add("formulario__estado--error");
+    } finally {
+      botonEnviar.disabled = false;
+    }
   }
 }

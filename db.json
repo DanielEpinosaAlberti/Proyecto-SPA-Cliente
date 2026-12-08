@@ -1,0 +1,330 @@
+{
+  "grupos": [
+    {
+      "id": 1,
+      "raid": "Molten Core",
+      "nombre": "Run semanal",
+      "lider": "Thral_EU",
+      "fecha": "2026-11-22T21:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 40,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 12,
+        "dps": 26
+      },
+      "notas": "Frascos y consumibles obligatorios.",
+      "estado": "publicado"
+    },
+    {
+      "id": 2,
+      "raid": "Onyxia",
+      "nombre": "Raid rápida",
+      "lider": "Jaina_Ice",
+      "fecha": "2026-11-21T22:30:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Llevar capa de escamas de Onyxia.",
+      "estado": "publicado"
+    },
+    {
+      "id": 3,
+      "raid": "Blackwing Lair",
+      "nombre": "Progresión",
+      "lider": "Grommash_T",
+      "fecha": "2026-11-23T20:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 40,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 12,
+        "dps": 26
+      },
+      "notas": "Discord obligatorio.",
+      "estado": "publicado"
+    },
+    {
+      "id": 4,
+      "raid": "Zul'Gurub",
+      "nombre": "Farmeo de la semana",
+      "lider": "Malfurion_H",
+      "fecha": "2026-11-24T20:30:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Se prioriza equipo para quienes necesiten montar.",
+      "estado": "publicado"
+    },
+    {
+      "id": 5,
+      "raid": "Ruinas de Ahn'Qiraj",
+      "nombre": "AQ20 casual",
+      "lider": "Uther_Light",
+      "fecha": "2026-11-25T21:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Se aceptan jugadores nuevos.",
+      "estado": "publicado"
+    },
+    {
+      "id": 6,
+      "raid": "Templo de Ahn'Qiraj",
+      "nombre": "Progresión AQ40",
+      "lider": "Kaelthas_EU",
+      "fecha": "2026-11-26T20:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 40,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 12,
+        "dps": 26
+      },
+      "notas": "Consumibles completos y experiencia previa.",
+      "estado": "publicado"
+    },
+    {
+      "id": 7,
+      "raid": "Molten Core",
+      "nombre": "Primera raid",
+      "lider": "Eanthah",
+      "fecha": "2026-11-27T19:30:00+01:00",
+      "idioma": "Inglés",
+      "capacidad": 40,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 12,
+        "dps": 26
+      },
+      "notas": "Ambiente tranquilo; explicamos los encuentros.",
+      "estado": "publicado"
+    },
+    {
+      "id": 8,
+      "raid": "Onyxia",
+      "nombre": "Montura y loot",
+      "lider": "Garrosh",
+      "fecha": "2026-11-28T22:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Una única vuelta; puntualidad requerida.",
+      "estado": "publicado"
+    },
+    {
+      "id": 9,
+      "raid": "Blackwing Lair",
+      "nombre": "Run de hermandad",
+      "lider": "Thrall_EU",
+      "fecha": "2026-11-29T20:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 40,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 12,
+        "dps": 26
+      },
+      "notas": "Preferencia para miembros de la hermandad.",
+      "estado": "publicado"
+    },
+    {
+      "id": 10,
+      "raid": "Zul'Gurub",
+      "nombre": "Raid de domingo",
+      "lider": "Jaina_Ice",
+      "fecha": "2026-11-30T18:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Reparar equipo antes de entrar.",
+      "estado": "publicado"
+    },
+    {
+      "id": 11,
+      "raid": "Upper Blackrock Spire",
+      "nombre": "Raid de finde",
+      "lider": "Te_Apuñalo",
+      "fecha": "2026-12-30T18:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Los casters traed aguas.",
+      "estado": "publicado"
+    },
+    {
+      "id": 12,
+      "raid": "Uldaman",
+      "nombre": "Raid de finde",
+      "lider": "El_Magoldito",
+      "fecha": "2026-12-30T18:00:00+01:00",
+      "idioma": "Español",
+      "capacidad": 20,
+      "roles": {
+        "tanques": 2,
+        "sanadores": 4,
+        "dps": 14
+      },
+      "notas": "Los casters traed aguas.",
+      "estado": "publicado"
+    }
+  ],
+  "solicitudes": [
+    {
+      "id": 1,
+      "grupoId": 1,
+      "personaje": "Uther_Light",
+      "raza": "Humano",
+      "clase": "Paladín",
+      "rol": "Sanador",
+      "nivel": 60,
+      "gearScore": 192,
+      "valoracion": 4.7,
+      "mensaje": "Puedo cubrir sanación y traer consumibles.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 2,
+      "grupoId": 2,
+      "personaje": "Malfurion_H",
+      "raza": "Elfo de la noche",
+      "clase": "Druida",
+      "rol": "Sanador",
+      "nivel": 60,
+      "gearScore": 188,
+      "valoracion": 4.9,
+      "mensaje": "Disponible y listo para la hora indicada.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 3,
+      "grupoId": 3,
+      "personaje": "Garrosh",
+      "raza": "Orco",
+      "clase": "Guerrero",
+      "rol": "Tanque",
+      "nivel": 60,
+      "gearScore": 201,
+      "valoracion": 4.8,
+      "mensaje": "Experiencia en BWL; llevo consumibles.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 4,
+      "grupoId": 4,
+      "personaje": "Jaina_Ice",
+      "raza": "Humana",
+      "clase": "Maga",
+      "rol": "DPS",
+      "nivel": 60,
+      "gearScore": 195,
+      "valoracion": 4.8,
+      "mensaje": "Maga frost; disponibilidad confirmada.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 5,
+      "grupoId": 5,
+      "personaje": "Eanthah",
+      "raza": "No-muerto",
+      "clase": "Brujo",
+      "rol": "DPS",
+      "nivel": 60,
+      "gearScore": 190,
+      "valoracion": 4.5,
+      "mensaje": "Tengo experiencia en raids de 20 jugadores.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 6,
+      "grupoId": 6,
+      "personaje": "Thral_EU",
+      "raza": "Orco",
+      "clase": "Guerrero",
+      "rol": "Tanque",
+      "nivel": 60,
+      "gearScore": 205,
+      "valoracion": 4.9,
+      "mensaje": "Llevo equipo de defensa y consumibles completos.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 7,
+      "grupoId": 7,
+      "personaje": "Kaelthas_EU",
+      "raza": "No-muerto",
+      "clase": "Mago",
+      "rol": "DPS",
+      "nivel": 60,
+      "gearScore": 198,
+      "valoracion": 4.8,
+      "mensaje": "Puedo comunicarme en inglés durante la raid.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 8,
+      "grupoId": 8,
+      "personaje": "Grommash_T",
+      "raza": "Orco",
+      "clase": "Guerrero",
+      "rol": "Tanque",
+      "nivel": 60,
+      "gearScore": 200,
+      "valoracion": 4.6,
+      "mensaje": "Disponible para tanque principal o secundario.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 9,
+      "grupoId": 9,
+      "personaje": "Uther_Light",
+      "raza": "Humano",
+      "clase": "Paladín",
+      "rol": "Sanador",
+      "nivel": 60,
+      "gearScore": 192,
+      "valoracion": 4.7,
+      "mensaje": "Conozco los encuentros y llevo pociones.",
+      "estado": "pendiente"
+    },
+    {
+      "id": 10,
+      "grupoId": 10,
+      "personaje": "Malfurion_H",
+      "raza": "Elfo de la noche",
+      "clase": "Druida",
+      "rol": "Sanador",
+      "nivel": 60,
+      "gearScore": 188,
+      "valoracion": 4.9,
+      "mensaje": "Puedo cubrir sanación durante toda la raid.",
+      "estado": "pendiente"
+    }
+  ],
+  "usuarios": [],
+  "mensajes": []
+}

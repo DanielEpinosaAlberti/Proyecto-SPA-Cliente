@@ -21,10 +21,7 @@
       <a href="mensajes.html">Mensajes</a>
     </nav>
 
-    <div class="account">
-      <span class="account__name">Kaelthas_EU · Undead Mage</span>
-      <a class="account__logout" href="index.html">Salir</a>
-    </div>
+    <div class="account"></div>
   </header>
 
   <main class="contenido">
@@ -150,6 +147,8 @@
 
       <div class="panel">
         <h2>Usuarios registrados</h2>
+        <p id="usuarios-aviso-sesion" class="pista"></p>
+        <p id="usuarios-estado" class="mensaje-vacio" role="status" aria-live="polite"></p>
         <div class="tabla-scroll">
           <table class="tabla" id="tabla-usuarios" hidden>
             <caption class="sr-only">Usuarios registrados</caption>

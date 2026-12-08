@@ -1,110 +1,96 @@
-// Capa de datos: todas las colecciones se guardan en localStorage.
-const PREFIJO = "raidfinder:";
+// Capa de datos: todas las colecciones se leen y se guardan en la API.
+const URL_API = "http://localhost:3000";
 
-function obtenerClave(coleccion) {
-  return PREFIJO + coleccion;
+function construirUrl(coleccion, parametros) {
+  const consulta = parametros ? parametros.toString() : "";
+
+  return URL_API + "/" + coleccion + (consulta ? "?" + consulta : "");
 }
 
-function leer(coleccion) {
-  const guardado = localStorage.getItem(obtenerClave(coleccion));
+export async function obtenerTodos(coleccion, parametros) {
+  const respuesta = await fetch(construirUrl(coleccion, parametros));
 
-  if (!guardado) {
-    return [];
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al obtener " + coleccion,
+    );
   }
 
-  try {
-    const datos = JSON.parse(guardado);
-
-    if (Array.isArray(datos)) {
-      return datos;
-    }
-
-    return [];
-  } catch (error) {
-    console.error("No se pudo leer la colección " + coleccion + ".", error);
-    return [];
-  }
+  return respuesta.json();
 }
 
-function guardar(coleccion, datos) {
-  try {
-    localStorage.setItem(obtenerClave(coleccion), JSON.stringify(datos));
-  } catch (error) {
-    console.error("No se pudo guardar la colección " + coleccion + ".", error);
-  }
-}
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(
+    URL_API + "/" + coleccion + "/" + encodeURIComponent(id),
+  );
 
-function generarId() {
-  return "id-" + Date.now() + "-" + Math.floor(Math.random() * 100000);
-}
-
-export function obtenerTodos(coleccion) {
-  return leer(coleccion);
-}
-
-export function obtenerPorId(coleccion, id) {
-  const datos = leer(coleccion);
-
-  for (let i = 0; i < datos.length; i++) {
-    if (datos[i].id === id) {
-      return datos[i];
-    }
+  if (respuesta.status === 404) {
+    return null;
   }
 
-  return null;
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al obtener " + coleccion + "/" + id,
+    );
+  }
+
+  return respuesta.json();
 }
 
-export function crear(coleccion, dato) {
-  const datos = leer(coleccion);
-  const nuevo = Object.assign({}, dato);
-  const ahora = new Date().toISOString();
+export async function crear(coleccion, dato) {
+  const respuesta = await fetch(URL_API + "/" + coleccion, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dato),
+  });
 
-  if (!nuevo.id) {
-    nuevo.id = generarId();
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al crear en " + coleccion,
+    );
   }
 
-  if (!nuevo.creadoEn) {
-    nuevo.creadoEn = ahora;
-  }
-
-  nuevo.actualizadoEn = ahora;
-
-  datos.push(nuevo);
-  guardar(coleccion, datos);
-
-  return nuevo;
+  return respuesta.json();
 }
 
-export function actualizar(coleccion, id, dato) {
-  const datos = leer(coleccion);
+export async function actualizar(coleccion, id, dato) {
+  const respuesta = await fetch(
+    URL_API + "/" + coleccion + "/" + encodeURIComponent(id),
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dato),
+    },
+  );
 
-  for (let i = 0; i < datos.length; i++) {
-    if (datos[i].id === id) {
-      const actualizado = Object.assign({}, datos[i], dato);
-
-      actualizado.id = id;
-      actualizado.actualizadoEn = new Date().toISOString();
-
-      datos[i] = actualizado;
-      guardar(coleccion, datos);
-
-      return actualizado;
-    }
+  if (respuesta.status === 404) {
+    return null;
   }
 
-  return null;
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al actualizar " + coleccion + "/" + id,
+    );
+  }
+
+  return respuesta.json();
 }
 
-export function borrar(coleccion, id) {
-  const datos = leer(coleccion);
+export async function borrar(coleccion, id) {
+  const respuesta = await fetch(
+    URL_API + "/" + coleccion + "/" + encodeURIComponent(id),
+    { method: "DELETE" },
+  );
 
-  for (let i = 0; i < datos.length; i++) {
-    if (datos[i].id === id) {
-      datos.splice(i, 1);
-      guardar(coleccion, datos);
-      return true;
-    }
+  if (respuesta.status === 404) {
+    return false;
   }
 
-  return false;
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al borrar en " + coleccion,
+    );
+  }
+
+  return true;
 }

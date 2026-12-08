@@ -1,0 +1,20 @@
+Raidfinder Classic
+
+Para usar la aplicación necesitas la API y el servidor web arrancados.
+
+1. Instala las dependencias:
+   npm install
+
+2. Arranca la API en una terminal:
+   npm run api
+
+3. Sirve la web en otra terminal:
+   python3 -m http.server 8000
+
+4. Abre http://localhost:8000 en el navegador.
+
+Los datos se guardan en db.json. Si quieres volver a los datos iniciales,
+restaura ese archivo con git checkout db.json.
+
+Para entrar en la aplicación, crea un usuario en la página Usuarios y accede
+con su nombre de usuario y su correo.

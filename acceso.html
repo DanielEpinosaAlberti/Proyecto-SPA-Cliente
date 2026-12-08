@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raidfinder Classic · Iniciar sesión</title>
+  <link rel="icon" href="assets/raidfinder-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="acceso">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Raidfinder Classic, inicio">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="Raidfinder Classic">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+
+    <nav class="navigation" aria-label="Navegación principal">
+    </nav>
+
+    <div class="account"></div>
+  </header>
+
+  <main class="contenido">
+    <section aria-labelledby="titulo-acceso">
+      <div class="vista__cabecera">
+        <div>
+          <h1 id="titulo-acceso">Iniciar sesión</h1>
+          <p>Entra con tu nombre de usuario y tu correo. No pedimos contraseña.</p>
+        </div>
+        <a class="boton boton-neutro" href="index.html">Volver al inicio</a>
+      </div>
+
+      <div class="panel">
+        <div id="acceso-sesion" hidden>
+          <p id="acceso-sesion-texto"></p>
+          <button class="boton boton-neutro" type="button" id="acceso-salir">Cerrar sesión</button>
+        </div>
+
+        <form id="form-acceso" class="formulario" novalidate>
+          <div class="campo">
+            <label for="acceso-usuario">Nombre de usuario <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <input
+              id="acceso-usuario"
+              name="usuario"
+              type="text"
+              required
+              minlength="3"
+              maxlength="20"
+              autocomplete="username"
+              aria-describedby="acceso-usuario-error"
+              aria-invalid="false"
+            >
+            <p class="campo__error" id="acceso-usuario-error" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="acceso-email">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+            <input
+              id="acceso-email"
+              name="email"
+              type="email"
+              required
+              maxlength="120"
+              autocomplete="email"
+              aria-describedby="acceso-email-error"
+              aria-invalid="false"
+            >
+            <p class="campo__error" id="acceso-email-error" role="alert"></p>
+          </div>
+
+          <div class="formulario__acciones">
+            <button class="boton" type="submit" id="acceso-entrar">Entrar</button>
+          </div>
+        </form>
+
+        <p class="formulario__estado" id="acceso-estado" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
