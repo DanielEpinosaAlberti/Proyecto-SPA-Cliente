@@ -17,10 +17,7 @@
     <nav class="navigation" aria-label="Navegación principal">
     </nav>
 
-    <div class="account">
-      <span class="account__name">Kaelthas_EU · Undead Mage</span>
-      <a class="account__logout" href="index.html">Salir</a>
-    </div>
+    <div class="account"></div>
   </header>
 
   <main class="contenido">
@@ -33,7 +30,9 @@
         <a class="boton boton-neutro" href="contacto.html">Enviar otro mensaje</a>
       </div>
 
-      <div id="mensajes-lista" class="mensajes" aria-live="polite"></div>
+      <p id="mensajes-estado" class="mensaje-vacio" role="status" aria-live="polite"></p>
+      <p id="mensajes-aviso-sesion" class="pista"></p>
+      <div id="mensajes-lista" class="mensajes"></div>
       <p id="mensajes-vacio" class="mensaje-vacio">Todavía no has enviado ningún mensaje.</p>
     </section>
   </main>

@@ -480,3 +480,37 @@ body {
     width: 100%;
   }
 }
+
+/* Hito 3: filtros, estados y sesión */
+
+.filtros label {
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.filtros input[type="search"],
+.filtros input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+}
+
+.mensaje-error,
+.formulario__estado--error {
+  color: #b91c1c;
+}
+
+#ayuda-texto {
+  margin: 12px 0 0;
+  white-space: pre-wrap;
+}
+
+.account button.account__logout {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}

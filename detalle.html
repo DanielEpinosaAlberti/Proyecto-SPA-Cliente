@@ -17,13 +17,12 @@
     <nav class="navigation" aria-label="Navegación principal">
     </nav>
 
-    <div class="account">
-      <span class="account__name">Kaelthas_EU · Undead Mage</span>
-      <a class="account__logout" href="index.html">Salir</a>
-    </div>
+    <div class="account"></div>
   </header>
 
   <main class="contenido">
+    <p id="detalle-estado" class="mensaje-vacio" role="status" aria-live="polite"></p>
+
     <section id="detalle" class="detalle" aria-live="polite" hidden>
       <a class="boton boton-secundario" href="index.html">Volver al listado</a>
       <h1 id="detalle-titulo"></h1>
@@ -51,6 +50,12 @@
 
       <h2>Solicitudes relacionadas</h2>
       <ul id="detalle-solicitudes" class="solicitudes"></ul>
+    </section>
+
+    <section id="detalle-error" class="panel" hidden>
+      <h1>No se pudo cargar el grupo</h1>
+      <p>Comprueba que la API está arrancada e inténtalo de nuevo.</p>
+      <a class="boton" href="index.html">Volver al listado</a>
     </section>
 
     <section id="detalle-no-encontrado" class="panel" hidden>
