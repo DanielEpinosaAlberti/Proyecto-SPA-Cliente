@@ -8,8 +8,11 @@ import { iniciarDetalle } from "./paginas/detalle.js";
 import { iniciarUsuarios } from "./paginas/usuarios.js";
 import { iniciarContacto } from "./paginas/contacto.js";
 import { iniciarMensajes } from "./paginas/mensajes.js";
+import { crearNav } from "./nav.js";
+import { enlaces } from "./nav.js";
 
 iniciarAplicacion();
+crearNav(enlaces)
 
 function iniciarAplicacion() {
   crearDatosIniciales();
