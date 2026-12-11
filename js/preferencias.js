@@ -58,12 +58,13 @@ export function leerUltimoContacto() {
   return null;
 }
 
-export function guardarUltimoContacto(nombre, email) {
+export function guardarUltimoContacto(nombre, email, telefono) {
   const datos = leerTodo();
   const nuevo = {
     id: ID_ULTIMO_CONTACTO,
     nombre: nombre,
     email: email,
+    telefono: telefono,
     expira: new Date(Date.now() + DIAS_RECUERDO * MS_POR_DIA).toISOString(),
   };
   let encontrado = false;

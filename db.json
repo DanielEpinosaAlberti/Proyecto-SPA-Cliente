@@ -325,6 +325,59 @@
       "estado": "pendiente"
     }
   ],
-  "usuarios": [],
-  "mensajes": []
+  "usuarios": [
+    {
+      "usuario": "Dani",
+      "email": "dani@gmail.com",
+      "nacimiento": "2005-08-17",
+      "condiciones": true,
+      "id": 1
+    }
+  ],
+  "mensajes": [
+    {
+      "nombre": "Dani",
+      "email": "dani@gmail.com",
+      "telefono": "+34 634 564 043",
+      "motivo": "reservar-plaza",
+      "motivoTexto": "Reservar plaza en una raid",
+      "prefieroLlamada": true,
+      "mensaje": "dawdasdawdl d adw aw dasawdaawfa",
+      "fecha": "2026-12-10T09:03:45.521Z",
+      "id": 1
+    },
+    {
+      "nombre": "Dani",
+      "email": "dani@gmail.com",
+      "telefono": "+34 634 564 043",
+      "motivo": "reservar-plaza",
+      "motivoTexto": "Reservar plaza en una raid",
+      "prefieroLlamada": false,
+      "mensaje": "dawdagawa dawkd as ldkaw daggdfg",
+      "fecha": "2026-12-10T09:31:36.386Z",
+      "id": 2
+    },
+    {
+      "nombre": "Dani",
+      "email": "dani@gmail.com",
+      "telefono": "+34 634 564 043",
+      "motivo": "reservar-plaza",
+      "motivoTexto": "Reservar plaza en una raid",
+      "prefieroLlamada": false,
+      "mensaje": "dawkdj aw dawjd jalw dkawkjd akjw",
+      "fecha": "2026-12-10T09:32:21.387Z",
+      "id": 3
+    },
+    {
+      "nombre": "Dani",
+      "email": "dani@gmail.com",
+      "telefono": "6-------1",
+      "motivo": "incidencia-grupo",
+      "motivoTexto": "Incidencia con un grupo",
+      "prefieroLlamada": false,
+      "mensaje": "dawdhgawhaw dawd ag awgawg",
+      "fecha": "2026-12-10T09:36:13.900Z",
+      "id": 4
+    }
+  ]
 }
