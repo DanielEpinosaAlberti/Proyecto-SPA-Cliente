@@ -1,7 +1,7 @@
 {
   "name": "proyecto-spa-cliente",
   "version": "1.0.0",
-  "description": "Aplicación multipágina Raidfinder Classic con CRUD local, formularios de registro y contacto.",
+  "description": "Aplicación SPA con un único index.html y enrutador hash: Raidfinder Classic con CRUD local, formularios de registro y contacto.",
   "private": true,
   "type": "commonjs",
   "scripts": {

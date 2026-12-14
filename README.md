@@ -44,6 +44,30 @@ También se puede usar Live Server. `.vscode/settings.json` ya ignora `db.json` 
 
 La API queda en `http://localhost:3000` y la web en `http://localhost:8000`. `db.json` es a la vez los datos iniciales y la base de datos: json-server lo reescribe al crear, editar o borrar. Para volver al estado inicial, `git checkout db.json`. La API tiene CORS abierto, por eso la página puede llamarla desde otro puerto.
 
+## SPA con enrutador hash
+
+La aplicación es una SPA con un único archivo HTML: `index.html`. Dentro de su `<main>` vive una sección por vista (`data-vista="listado"`, `data-vista="detalle"`, etc.), todas ocultas salvo la activa, y solo se carga un script, `js/main.js`. La navegación no recarga la página: los enlaces cambian el hash de la URL y el enrutador propio de `js/enrutador.js` muestra la sección correspondiente.
+
+| Ruta | Vista | Función que la arranca |
+|---|---|---|
+| `#/` | Listado de grupos | `iniciarListado()` |
+| `#/detalle/2` | Detalle del grupo 2 | `iniciarDetalle("2")` |
+| `#/usuarios` | Usuarios | `iniciarUsuarios()` |
+| `#/contacto` | Contacto | `iniciarContacto()` |
+| `#/mensajes` | Mensajes enviados | `iniciarMensajes()` |
+| `#/acceso` | Iniciar sesión | `iniciarAcceso()` |
+| Cualquier otra | Página no encontrada | — |
+
+Cómo funciona el enrutador:
+
+- Un enlace como `<a href="#/detalle/2">` cambia el hash sin recargar y el navegador dispara `hashchange`. `obtenerSegmentos()` separa la ruta en trozos (`detalle`, `2`) y `mostrarVista()` muestra solo esa sección, actualizando el título de la pestaña y el `aria-current` de la navegación.
+- Cada vista se inicia una sola vez: `entrarVista()` ejecuta su función `iniciar...()` en la primera visita —configura listeners y carga los datos— y guarda la función de refresco que esta devuelve en `alEntrar`. En las visitas siguientes no se repiten los listeners; solo se llama a esa función (`cargarGrupos`, `renderizarMensajes` o `renderizar`). Contacto y acceso no devuelven función de refresco porque no cargan datos propios; acceso se repinta con el evento `sesion:cambio`.
+- El detalle es la excepción: recibe el `id` como parámetro del enrutador (`iniciarDetalle("2")`), limpia el grupo anterior y lo pide a la API. Si no hay segmento de `id` o el grupo no existe, muestra el aviso de «Grupo no encontrado».
+- El estado de la vista vive en memoria: las secciones ocultas conservan los filtros del listado y lo escrito en los formularios al navegar sin recargar. Los datos del dominio siguen en la API de json-server y la sesión simulada en `sessionStorage`.
+- Al recargar o pegar una dirección, el navegador nunca envía al servidor la parte del `#` en adelante: la petición es simplemente `GET /` y el servidor devuelve `index.html`. Después, el enrutador lee `window.location.hash` al arrancar y reconstruye la misma vista. Con rutas limpias sin `#`, el servidor estático buscaría un archivo inexistente y devolvería 404.
+
+Esta sección sustituye a la arquitectura multipágina que describen las secciones históricas de los Hitos 2 y 3, que se conservan como fotografía de cada hito.
+
 ## Hito 2 · Formularios, validación y persistencia
 
 Esta sección describe el estado al terminar el Hito 2. El Hito 3 sustituye `localStorage` y `datos.js` por la API.
