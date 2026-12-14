@@ -1,12 +1,20 @@
 import * as almacen from "../almacen.js";
 
-export async function iniciarDetalle() {
-  const parametros = new URLSearchParams(window.location.search);
-  const id = parametros.get("id");
+let ultimaPeticion = 0;
+
+export async function iniciarDetalle(id) {
   const detalle = document.querySelector("#detalle");
   const noEncontrado = document.querySelector("#detalle-no-encontrado");
   const bloqueError = document.querySelector("#detalle-error");
   const estado = document.querySelector("#detalle-estado");
+  const lista = document.querySelector("#detalle-solicitudes");
+  const actual = ++ultimaPeticion;
+
+  detalle.hidden = true;
+  noEncontrado.hidden = true;
+  bloqueError.hidden = true;
+  lista.innerHTML = "";
+  estado.textContent = "";
 
   if (!id) {
     noEncontrado.hidden = false;
@@ -16,13 +24,20 @@ export async function iniciarDetalle() {
   estado.textContent = "Cargando grupo…";
 
   try {
-    const [grupo, solicitudes] = await Promise.all([
+    const resultados = await Promise.all([
       almacen.obtenerPorId("grupos", id),
       almacen.obtenerTodos(
         "solicitudes",
         new URLSearchParams({ grupoId: id }),
       ),
     ]);
+
+    if (actual !== ultimaPeticion) {
+      return;
+    }
+
+    const grupo = resultados[0];
+    const solicitudes = resultados[1];
 
     if (grupo === null) {
       estado.textContent = "";
@@ -34,6 +49,10 @@ export async function iniciarDetalle() {
     estado.textContent = "";
     detalle.hidden = false;
   } catch (error) {
+    if (actual !== ultimaPeticion) {
+      return;
+    }
+
     console.error(error);
     estado.textContent = "";
     bloqueError.hidden = false;
@@ -48,7 +67,7 @@ function mostrarGrupo(grupo, solicitudes) {
   escribirTexto("#detalle-fecha", grupo.fecha);
   escribirTexto("#detalle-idioma", grupo.idioma);
   escribirTexto("#detalle-capacidad", grupo.capacidad + " jugadores");
-  escribirTexto("#detalle-estado", grupo.estado);
+  escribirTexto("#detalle-estado-grupo", grupo.estado);
   escribirTexto("#detalle-tanques", grupo.roles.tanques + " plazas");
   escribirTexto("#detalle-sanadores", grupo.roles.sanadores + " plazas");
   escribirTexto("#detalle-dps", grupo.roles.dps + " plazas");

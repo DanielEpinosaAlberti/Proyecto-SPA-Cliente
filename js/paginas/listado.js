@@ -208,7 +208,7 @@ function crearTarjeta(grupo) {
 
   const enlace = document.createElement("a");
   enlace.className = "boton";
-  enlace.href = "detalle.html?id=" + encodeURIComponent(grupo.id);
+  enlace.href = "#/detalle/" + encodeURIComponent(grupo.id);
   enlace.textContent = "Ver detalles";
 
   tarjeta.appendChild(titulo);
