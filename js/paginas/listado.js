@@ -187,6 +187,8 @@ export async function iniciarListado() {
       ayuda.textContent = "No se pudo cargar la ayuda.";
     }
   }
+
+  return cargarGrupos;
 }
 
 function crearTarjeta(grupo) {

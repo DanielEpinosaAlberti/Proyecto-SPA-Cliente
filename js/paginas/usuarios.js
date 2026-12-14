@@ -373,6 +373,8 @@ export async function iniciarUsuarios() {
       estadoLista.classList.add("mensaje-error");
     }
   }
+
+  return renderizar;
 }
 
 function fechaHoyLocalISO() {

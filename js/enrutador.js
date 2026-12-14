@@ -17,6 +17,7 @@ const TITULOS = {
 };
 
 const iniciadas = {};
+const alEntrar = {};
 
 export function iniciarEnrutador() {
   window.addEventListener("hashchange", mostrarRutaDesdeHash);
@@ -61,7 +62,7 @@ function decodificarSegmento(segmento) {
 function mostrarRuta(segmentos) {
   if (segmentos.length === 0) {
     mostrarVista("listado");
-    asegurarInicio("listado");
+    entrarVista("listado");
     return;
   }
 
@@ -85,30 +86,39 @@ function mostrarRuta(segmentos) {
       vista === "acceso")
   ) {
     mostrarVista(vista);
-    asegurarInicio(vista);
+    entrarVista(vista);
     return;
   }
 
   mostrarVista("no-encontrado");
 }
 
-function asegurarInicio(vista) {
+async function entrarVista(vista) {
   if (iniciadas[vista]) {
+    if (alEntrar[vista]) {
+      alEntrar[vista]();
+    }
     return;
   }
 
   iniciadas[vista] = true;
 
+  let devuelta = null;
+
   if (vista === "listado") {
-    iniciarListado();
+    devuelta = await iniciarListado();
   } else if (vista === "usuarios") {
-    iniciarUsuarios();
+    devuelta = await iniciarUsuarios();
   } else if (vista === "contacto") {
-    iniciarContacto();
+    devuelta = await iniciarContacto();
   } else if (vista === "mensajes") {
-    iniciarMensajes();
+    devuelta = await iniciarMensajes();
   } else if (vista === "acceso") {
-    iniciarAcceso();
+    devuelta = await iniciarAcceso();
+  }
+
+  if (typeof devuelta === "function") {
+    alEntrar[vista] = devuelta;
   }
 }
 
