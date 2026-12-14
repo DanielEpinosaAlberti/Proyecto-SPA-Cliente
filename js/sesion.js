@@ -1,4 +1,3 @@
-// Sesión simulada: guarda el usuario en sessionStorage y pinta la cabecera.
 const CLAVE = "raidfinder:sesion";
 
 export function leerSesion() {

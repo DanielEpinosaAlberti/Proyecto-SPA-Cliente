@@ -1,4 +1,3 @@
-// Capa de datos: todas las colecciones se leen y se guardan en la API.
 const URL_API = "http://localhost:3000";
 
 function construirUrl(coleccion, parametros) {

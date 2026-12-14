@@ -1,6 +1,3 @@
-// Punto de entrada de la aplicación.
-// Se carga en todas las páginas y arranca la pantalla indicada en el atributo data-pagina del body.
-
 import { iniciarListado } from "./paginas/listado.js";
 import { iniciarDetalle } from "./paginas/detalle.js";
 import { iniciarUsuarios } from "./paginas/usuarios.js";
