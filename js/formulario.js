@@ -1,6 +1,3 @@
-// Gestor común de formularios.
-// Recibe las reglas de cada campo y pinta los errores junto al input.
-
 export function crearGestorFormulario(form, opciones) {
   const reglas = opciones.reglas;
   const alEnviar = opciones.alEnviar;

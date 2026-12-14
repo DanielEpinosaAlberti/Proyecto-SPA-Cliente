@@ -70,12 +70,12 @@
               name="telefono"
               type="tel"
               maxlength="16"
-              pattern="^\+?[0-9][0-9\s-]{5,13}[0-9]$"
+              pattern="(\+34 )?[6789][0-9]{2}( ?[0-9]{3}){2}"
               autocomplete="tel"
               aria-describedby="contacto-telefono-error contacto-telefono-ayuda"
               aria-invalid="false"
             >
-            <p class="campo__ayuda" id="contacto-telefono-ayuda">Ejemplo: +34 600 123 456. Solo números, espacios, guiones y un + inicial.</p>
+            <p class="campo__ayuda" id="contacto-telefono-ayuda">Ejemplo: +34 600 123 456. Solo números, espacios y opcionalmente un + inicial si se añade prefijo.</p>
             <p class="campo__error" id="contacto-telefono-error" role="alert"></p>
           </div>
 

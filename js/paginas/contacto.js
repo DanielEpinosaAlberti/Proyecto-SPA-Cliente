@@ -89,6 +89,7 @@ export function iniciarContacto() {
 
     campos.nombre.value = preferencia.nombre || "";
     campos.email.value = preferencia.email || "";
+    campos.telefono.value = preferencia.telefono || "";
   }
 
   async function guardarMensaje() {
@@ -116,7 +117,7 @@ export function iniciarContacto() {
 
     try {
       await almacen.crear(COLECCION_MENSAJES, datos);
-      guardarUltimoContacto(datos.nombre, datos.email);
+      guardarUltimoContacto(datos.nombre, datos.email, datos.telefono);
 
       form.reset();
       gestor.reiniciar();

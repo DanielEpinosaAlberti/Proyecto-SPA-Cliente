@@ -1,6 +1,5 @@
 import * as almacen from "../almacen.js";
 
-// Pantalla de detalle: lee el id de la URL y muestra ese grupo con sus solicitudes.
 export async function iniciarDetalle() {
   const parametros = new URLSearchParams(window.location.search);
   const id = parametros.get("id");
