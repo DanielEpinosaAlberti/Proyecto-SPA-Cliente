@@ -3,7 +3,6 @@ import * as sesion from "../sesion.js";
 import { crearGestorFormulario } from "../formulario.js";
 import { validarEmail, validarNombreUsuario } from "../validacion.js";
 
-// Pantalla de acceso: comprueba usuario y correo contra la API.
 export function iniciarAcceso() {
   const form = document.querySelector("#form-acceso");
   const estado = document.querySelector("#acceso-estado");

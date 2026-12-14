@@ -1,6 +1,3 @@
-// Reglas de validación de los formularios.
-// Cada función devuelve un mensaje de error o null si el valor es correcto.
-
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RE_USUARIO = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_]+$/;
 const RE_MAYUSCULA = /[A-Z]/;
@@ -239,7 +236,7 @@ export function validarTelefono(valor, campo, esObligatorio) {
 
   if (campo.pattern) {
     try {
-      const patron = new RegExp(campo.pattern);
+      const patron = new RegExp(`^(?:${campo.pattern})$`);
 
       if (!patron.test(contenido)) {
         return "El teléfono no tiene un formato válido.";

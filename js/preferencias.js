@@ -1,4 +1,3 @@
-// Preferencias del navegador: recuerdan el último contacto durante unos meses.
 const CLAVE = "raidfinder:preferencias";
 const ID_ULTIMO_CONTACTO = "ultimo-contacto";
 const DIAS_RECUERDO = 180;

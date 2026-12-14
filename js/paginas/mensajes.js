@@ -3,7 +3,6 @@ import * as sesion from "../sesion.js";
 
 const COLECCION = "mensajes";
 
-// Pantalla de mensajes: muestra los mensajes guardados y permite borrarlos.
 export async function iniciarMensajes() {
   const lista = document.querySelector("#mensajes-lista");
   const vacio = document.querySelector("#mensajes-vacio");

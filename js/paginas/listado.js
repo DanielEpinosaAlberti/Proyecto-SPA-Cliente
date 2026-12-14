@@ -7,7 +7,6 @@ const OPCIONES_ORDEN = {
   "capacidad-desc": { campo: "capacidad", orden: "desc" },
 };
 
-// Pantalla de inicio: muestra los grupos y permite buscarlos, filtrarlos y ordenarlos.
 export async function iniciarListado() {
   const contenedor = document.querySelector("#grupos");
   const estado = document.querySelector("#grupos-estado");
