@@ -150,6 +150,8 @@ export async function iniciarMensajes() {
       estado.classList.add("mensaje-error");
     }
   }
+
+  return renderizarMensajes;
 }
 
 function formatearFecha(valor) {

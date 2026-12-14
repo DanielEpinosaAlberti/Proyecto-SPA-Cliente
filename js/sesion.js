@@ -74,7 +74,7 @@ export function pintarCuenta() {
 
     const enlace = document.createElement("a");
     enlace.className = "account__logout";
-    enlace.href = "acceso.html";
+    enlace.href = "#/acceso";
     enlace.textContent = "Entrar";
 
     contenedor.appendChild(texto);
